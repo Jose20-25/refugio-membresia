@@ -1,0 +1,1 @@
+window.FBCFG={apiKey:"AIzaSyCVAAyPx13unmmkNSMq-U7XAXiER4f-52U",authDomain:"refugio-de-jehova.firebaseapp.com",projectId:"refugio-de-jehova",storageBucket:"refugio-de-jehova.firebasestorage.app",messagingSenderId:"320094739909",appId:"1:320094739909:web:7429e2f86f13220673ffac"};
