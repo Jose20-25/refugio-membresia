@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1d3d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Refugio"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Refugio de Jehová · Sistema de membresía</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -129,6 +130,7 @@ try{fb=firebase.initializeApp(window.FBCFG);au=firebase.auth();db=firebase.fires
 function enter(u){if(!u)return;if(!u.emailVerified||String(u.email).toLowerCase()!==OWNER){show('Esta cuenta no tiene permiso: '+u.email);au.signOut();return}me={isOwner:true,canEdit:true,id:u.uid};lg.style.display='none';ok(me)}
 if(au){au.onAuthStateChanged(function(u){if(u)enter(u)});
 bt.onclick=function(){show('');var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({login_hint:OWNER});au.signInWithPopup(pr).catch(function(e){if(e&&(e.code=='auth/popup-blocked'||e.code=='auth/operation-not-supported-in-this-environment'))au.signInWithRedirect(pr);else show('No se pudo entrar: '+(e.code||e.message))})}}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 window.logout=function(){try{au.signOut().then(function(){location.reload()})}catch(e){location.reload()}};
 window.claude={use:function(k){if(k=='db')return P.then(function(){return db});if(k=='user')return P.then(function(){return{me:function(){return Promise.resolve(me)},can:function(){return Promise.resolve(true)}}});return Promise.resolve(null)}};
 })();
