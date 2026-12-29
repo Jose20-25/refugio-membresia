@@ -63,3 +63,22 @@ td,th{border-bottom-color:var(--gb)}
 #lg{background:radial-gradient(700px 420px at 80% 0,rgba(56,211,255,.28),transparent 65%),radial-gradient(600px 420px at 0 100%,rgba(124,92,255,.30),transparent 65%),#050a1c!important}
 @media(prefers-reduced-motion:no-preference){.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.10) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 1.6s .3s ease-out 1 forwards}@keyframes sheen{to{transform:translateX(120%)}}}
 svg text{font-family:var(--fd)!important}
+/* PROPUESTA futuro2 */
+.card{border:0;position:relative;background:var(--glass)}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(56,211,255,.55),rgba(120,140,255,.12) 40%,rgba(240,180,41,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card h2{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:.01em}
+.card h2:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);flex:none}
+.hero{background-size:160% 160%,160% 160%,100% 100%;animation:aur 14s ease-in-out infinite alternate}
+@keyframes aur{from{background-position:0% 0%,100% 100%,0 0}to{background-position:100% 30%,0% 70%,0 0}}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(100deg,#000,transparent 70%);mask-image:linear-gradient(100deg,#000,transparent 70%)}
+.big{font-variant-numeric:tabular-nums;font-size:34px;letter-spacing:-.02em}
+.kpi{position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),var(--a),transparent);opacity:.85}
+aside button.on{background:linear-gradient(90deg,rgba(240,180,41,.22),rgba(240,180,41,.04));color:#fff;box-shadow:inset 3px 0 0 #f5c04a,0 0 24px rgba(240,180,41,.18);border-radius:10px}
+aside button.on svg,aside button.on i{filter:drop-shadow(0 0 6px rgba(245,192,74,.8))}
+.top h1{background:linear-gradient(100deg,var(--t) 40%,var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--cy),var(--vi));border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+.card.alr:before{background:linear-gradient(140deg,#f0b429,rgba(245,192,74,.35))}
+.card.hoy:before{padding:0;-webkit-mask:none;mask:none;inset:0 auto 0 0;width:4px;border-radius:0;background:linear-gradient(var(--a),var(--cy))}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+:root[data-theme=dark] .top h1{background:linear-gradient(100deg,#fff 40%,var(--p));-webkit-background-clip:text;background-clip:text}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top h1{background:linear-gradient(100deg,#fff 40%,var(--p));-webkit-background-clip:text;background-clip:text}}
