@@ -1,0 +1,4 @@
+fotos/
+*.jpg
+*.jpeg
+!icon-*.png
